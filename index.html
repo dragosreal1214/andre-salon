@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANDRÈ SALON — Barbershop & Beauty | Iași</title>
+  <meta name="description" content="Andrè Salon — barbershop & beauty premium în inima Iașului. Servicii de tuns, barbă, extensii gene și make-up. Rating 5.0 ★">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Cormorant+SC:wght@300;400;500;600&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:      #08080a;
+      --charcoal:   #111115;
+      --card:       #16161a;
+      --border:     rgba(255,255,255,0.07);
+      --gold:       #c9a84c;
+      --gold-light: #e0c06e;
+      --gold-dim:   rgba(201,168,76,0.12);
+      --white:      #ffffff;
+      --muted:      rgba(255,255,255,0.55);
+      --ff-display: 'Cormorant Garamond', Georgia, serif;
+      --ff-sc:      'Cormorant SC', Georgia, serif;
+      --ff-body:    'Outfit', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--ff-body);
+      font-weight: 300;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.8rem 5rem;
+      transition: padding .4s ease, background .4s ease, border-color .4s ease;
+      border-bottom: 1px solid transparent;
+    }
+    #navbar.scrolled {
+      padding: 1rem 5rem;
+      background: rgba(8,8,10,.96);
+      backdrop-filter: blur(16px);
+      border-color: rgba(201,168,76,.12);
+    }
+    .nav-logo {
+      font-family: var(--ff-sc);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: .3em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo em { color: var(--gold); font-style: normal; }
+    .nav-links { display: flex; gap: 2.8rem; list-style: none; }
+    .nav-links a {
+      font-size: .68rem; font-weight: 400; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; transition: color .25s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      font-size: .68rem; font-weight: 500; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--black); background: var(--gold);
+      padding: .65rem 1.6rem; text-decoration: none;
+      transition: background .25s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+      position: fixed; top: 1.4rem; right: 2rem;
+      z-index: 1020;
+    }
+    .hamburger span { display: block; width: 22px; height: 1px; background: var(--white); transition: all .3s; }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4px,4px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: translateX(-6px); }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4px,-4px); }
+    .mobile-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: var(--black);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2.5rem;
+      opacity: 0; pointer-events: none; transition: opacity .4s ease;
+    }
+    .mobile-overlay.open { opacity: 1; pointer-events: all; }
+    .mobile-overlay a {
+      font-family: var(--ff-display); font-size: 2.8rem; font-weight: 300;
+      letter-spacing: .08em; color: var(--white); text-decoration: none; transition: color .25s;
+    }
+    .mobile-overlay a:hover { color: var(--gold); }
+    .mobile-overlay .m-book {
+      font-family: var(--ff-body); font-size: .75rem; font-weight: 500;
+      letter-spacing: .25em; color: var(--black); background: var(--gold); padding: .9rem 2.5rem;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      height: 100vh; min-height: 680px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; background: var(--black);
+    }
+
+    /* real photo layer — dark, moody, behind everything */
+    #hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1920&q=60');
+      background-size: cover; background-position: center 30%;
+      opacity: 0.22;
+      filter: grayscale(40%);
+      transform: scale(1.04);
+      animation: heroZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1.10); }
+    }
+
+    /* gold grain texture */
+    #hero-grain {
+      position: absolute; inset: 0; z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+      pointer-events: none; opacity: 0.4;
+    }
+
+    /* animated hexagon canvas */
+    #hex-canvas {
+      position: absolute; inset: 0; z-index: 2;
+      width: 100%; height: 100%;
+    }
+
+    /* soft vignette — keeps edges dark but centre is open */
+    #hero::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 3;
+      background: radial-gradient(ellipse 110% 100% at 50% 50%,
+        transparent 0%,
+        rgba(8,8,10,0.25) 50%,
+        rgba(8,8,10,0.80) 80%,
+        var(--black) 100%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 4;
+      text-align: center; padding: 2rem;
+    }
+    .hero-sup {
+      font-size: .63rem; font-weight: 400; letter-spacing: .5em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 2rem;
+      opacity: 0; animation: fadeUp .9s .3s ease forwards;
+    }
+    .hero-name {
+      font-family: var(--ff-display);
+      font-size: clamp(4.5rem, 14vw, 12rem);
+      font-weight: 600; letter-spacing: .04em; line-height: .88; color: var(--white);
+      opacity: 0; animation: fadeUp .9s .5s ease forwards;
+      text-shadow: 0 0 80px rgba(201,168,76,0.15);
+    }
+    .hero-name .italic { font-style: italic; font-weight: 300; }
+    .hero-divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 2rem; margin: 2.2rem auto;
+      opacity: 0; animation: fadeUp .9s .7s ease forwards;
+    }
+    .hero-divider::before, .hero-divider::after {
+      content: ''; flex: 1; max-width: 90px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .hero-divider::after { background: linear-gradient(270deg, transparent, var(--gold)); }
+    .hero-tagline {
+      font-family: var(--ff-sc); font-size: .9rem; font-weight: 300;
+      letter-spacing: .45em; color: var(--muted);
+    }
+    .hero-actions {
+      display: flex; align-items: center; justify-content: center;
+      gap: 2rem; margin-top: 3rem;
+      opacity: 0; animation: fadeUp .9s .9s ease forwards;
+    }
+    .btn-gold {
+      display: inline-block; font-size: .7rem; font-weight: 500;
+      letter-spacing: .28em; text-transform: uppercase;
+      color: var(--black); background: var(--gold);
+      padding: 1rem 2.8rem; text-decoration: none;
+      position: relative; overflow: hidden; transition: transform .2s;
+    }
+    .btn-gold::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--gold-light); transform: translateX(-101%); transition: transform .4s ease;
+    }
+    .btn-gold:hover { transform: translateY(-2px); }
+    .btn-gold:hover::before { transform: translateX(0); }
+    .btn-gold span { position: relative; z-index: 1; }
+    .btn-ghost {
+      font-size: .7rem; font-weight: 400; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--muted); text-decoration: none;
+      padding-bottom: 3px; border-bottom: 1px solid rgba(255,255,255,.2);
+      transition: color .25s, border-color .25s;
+    }
+    .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+    .hero-scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: 0; animation: fadeIn 1s 1.4s ease forwards; z-index: 4;
+    }
+    .hero-scroll-hint span {
+      font-size: .58rem; letter-spacing: .35em; text-transform: uppercase; color: var(--muted);
+    }
+    .scroll-line {
+      width: 1px; height: 45px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2.2s ease infinite;
+    }
+
+    @keyframes fadeUp  { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn  { from { opacity:0; } to { opacity:.6; } }
+    @keyframes scrollPulse { 0%,100% { transform:scaleY(1); opacity:.6; } 50% { transform:scaleY(.6); opacity:1; } }
+
+    /* ─── SHARED ─── */
+    .s-wrap { max-width: 1220px; margin: 0 auto; padding: 0 5rem; }
+    .label { font-size:.62rem; font-weight:400; letter-spacing:.45em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; }
+    .h2 { font-family:var(--ff-display); font-size:clamp(2.4rem,5vw,3.8rem); font-weight:300; line-height:1.08; }
+    .h2 em { font-style:italic; color:var(--gold); }
+    .reveal { opacity:0; transform:translateY(30px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+
+    /* ─── ABOUT ─── */
+    #about {
+      padding: 9rem 0;
+      background: var(--charcoal);
+      position: relative; overflow: hidden;
+    }
+    #about::before {
+      content: '';
+      position: absolute; right: -6rem; top: 50%; transform: translateY(-50%);
+      width: 500px; height: 500px;
+      clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+      background: rgba(201,168,76,.03);
+      pointer-events: none;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-intro {
+      font-family: var(--ff-display);
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      font-weight: 300; line-height: 1.75;
+      color: rgba(255,255,255,.88);
+      margin-top: 2rem;
+    }
+    .about-intro em { color: var(--gold); font-style: italic; }
+    .about-stats {
+      display: flex; gap: 3rem;
+      margin-top: 3rem; padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num { font-family:var(--ff-display); font-size:3rem; font-weight:600; color:var(--gold); line-height:1; }
+    .stat-lbl { font-size:.65rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-top:.3rem; }
+
+    /* center photo column */
+    .about-photo-wrap {
+      position: relative;
+      height: 100%;
+      min-height: 420px;
+    }
+    .about-photo-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%);
+      transition: filter .5s;
+    }
+    .about-photo-img:hover { filter: grayscale(0); }
+    .about-photo-frame {
+      position: absolute; inset: -12px; z-index: -1;
+      border: 1px solid rgba(201,168,76,.25);
+      pointer-events: none;
+    }
+    .about-photo-badge {
+      position: absolute; bottom: -1.2rem; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: var(--black);
+      font-family: var(--ff-body); font-size: .62rem; font-weight: 500;
+      letter-spacing: .25em; text-transform: uppercase;
+      padding: .5rem 1.4rem;
+      white-space: nowrap;
+    }
+
+    .team-label { font-size:.62rem; letter-spacing:.42em; text-transform:uppercase; color:var(--gold); margin-bottom:2rem; }
+    .sp-card {
+      display: flex; align-items: center; gap: 1.5rem;
+      padding: 1.6rem; border: 1px solid var(--border);
+      background: rgba(255,255,255,.02); margin-bottom: 1rem;
+      transition: border-color .3s, background .3s, transform .3s;
+    }
+    .sp-card:hover { border-color: rgba(201,168,76,.28); background: var(--gold-dim); transform: translateX(6px); }
+    .sp-hex {
+      width: 58px; height: 58px;
+      clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+      background: var(--card); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-family: var(--ff-display); font-size: 1.5rem; font-weight: 600; color: var(--gold);
+    }
+    .sp-name { font-family:var(--ff-display); font-size:1.2rem; font-weight:400; }
+    .sp-role { font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin-top:.25rem; }
+    .sp-stars { color:var(--gold); font-size:.8rem; margin-top:.35rem; }
+    .sp-stars span { color:var(--muted); font-size:.7rem; }
+
+    /* ─── SERVICES ─── */
+    #services { padding: 9rem 0; background: var(--black); }
+    .services-head { text-align:center; margin-bottom:5rem; }
+    .tabs { display:flex; justify-content:center; border-bottom:1px solid var(--border); margin-bottom:4rem; }
+    .tab {
+      font-size:.68rem; font-weight:400; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--muted); background:none; border:none; padding:.9rem 2.2rem;
+      cursor:pointer; transition:color .25s; position:relative;
+    }
+    .tab::after {
+      content:''; position:absolute; bottom:-1px; left:0; right:0;
+      height:2px; background:var(--gold); transform:scaleX(0); transition:transform .3s ease;
+    }
+    .tab.active, .tab:hover { color:var(--white); }
+    .tab.active::after { transform:scaleX(1); }
+    .tab-panel { display:none; max-width:760px; margin:0 auto; }
+    .tab-panel.active { display:block; }
+    .svc {
+      display:flex; align-items:flex-start; justify-content:space-between;
+      gap:1.5rem; padding:1.5rem 0; border-bottom:1px solid var(--border);
+    }
+    .svc-left { flex:1; }
+    .svc-name { font-family:var(--ff-display); font-size:1.15rem; font-weight:400; display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; }
+    .badge { font-family:var(--ff-body); font-size:.5rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--black); background:var(--gold); padding:.2rem .5rem; flex-shrink:0; }
+    .svc-dur { font-size:.68rem; letter-spacing:.08em; color:var(--muted); margin-top:.3rem; }
+    .svc-price { font-family:var(--ff-display); font-size:1.3rem; font-weight:500; color:var(--gold); white-space:nowrap; text-align:right; }
+    .svc-orig { display:block; font-size:.78rem; font-weight:300; color:var(--muted); text-decoration:line-through; }
+    .services-foot { text-align:center; margin-top:4.5rem; }
+
+    /* ─── GALLERY ─── */
+    #gallery {
+      padding: 0;
+      background: var(--black);
+    }
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      height: 340px;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(50%) brightness(0.75);
+      transition: filter .5s ease, transform .6s ease;
+    }
+    .gallery-item:hover img {
+      filter: grayscale(0%) brightness(1);
+      transform: scale(1.06);
+    }
+    .gallery-item::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,10,0.6) 0%, transparent 50%);
+      pointer-events: none;
+      transition: opacity .4s;
+    }
+    .gallery-item:hover::after { opacity: 0.3; }
+    /* gold top border on hover */
+    .gallery-item::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold);
+      transform: scaleX(0); transition: transform .4s ease;
+      z-index: 2;
+    }
+    .gallery-item:hover::before { transform: scaleX(1); }
+
+    /* ─── REVIEWS ─── */
+    #reviews { padding: 9rem 0; background: var(--charcoal); }
+    .reviews-head { text-align:center; margin-bottom:5rem; }
+    .reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .rev-card {
+      background:var(--card); padding:2.8rem 2.4rem;
+      border:1px solid var(--border); position:relative;
+      transition:border-color .3s, transform .3s; overflow:hidden;
+    }
+    .rev-card::before {
+      content:'\201C'; position:absolute; top:.5rem; left:1.8rem;
+      font-family:var(--ff-display); font-size:6rem; color:var(--gold);
+      opacity:.15; line-height:1; pointer-events:none;
+    }
+    .rev-card::after {
+      content:''; position:absolute; left:0; top:0; bottom:0;
+      width:2px; background:var(--gold);
+      transform:scaleY(0); transform-origin:bottom; transition:transform .4s ease;
+    }
+    .rev-card:hover { border-color:rgba(201,168,76,.2); transform:translateY(-5px); }
+    .rev-card:hover::after { transform:scaleY(1); }
+    .rev-stars { color:var(--gold); font-size:.8rem; letter-spacing:.08em; margin-bottom:1rem; }
+    .rev-text { font-family:var(--ff-display); font-size:1.05rem; font-style:italic; font-weight:300; line-height:1.75; color:rgba(255,255,255,.82); margin-bottom:1.5rem; }
+    .rev-author { font-size:.65rem; font-weight:400; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+
+    /* ─── CONTACT ─── */
+    #contact { padding: 9rem 0; background: var(--black); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:8rem; }
+    .hours-table { margin-top:2.5rem; }
+    .h-row { display:flex; justify-content:space-between; align-items:center; padding:1rem 0; border-bottom:1px solid var(--border); }
+    .h-day { font-size:.8rem; font-weight:300; letter-spacing:.08em; color:var(--muted); }
+    .h-day.today { color:var(--gold); font-weight:400; }
+    .h-time { font-family:var(--ff-display); font-size:1rem; font-weight:400; }
+    .h-closed { color:rgba(255,255,255,.3); }
+    .c-info { margin-top:2.5rem; }
+    .c-row { display:flex; gap:1.4rem; align-items:flex-start; margin-bottom:2.2rem; }
+    .c-icon { width:44px; height:44px; clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); background:var(--gold-dim); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1.1rem; }
+    .c-lbl { font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:.35rem; }
+    .c-val { font-family:var(--ff-display); font-size:1.1rem; font-weight:400; line-height:1.5; }
+    .c-actions { margin-top:3rem; display:flex; flex-direction:column; gap:1.2rem; align-items:flex-start; }
+
+    /* ─── HEX STRIP ─── */
+    .hex-strip { display:flex; align-items:center; justify-content:center; gap:.45rem; padding:.5rem 0; }
+    .hx { clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); background:var(--gold); }
+    .hx-sm  { width:7px;  height:7px;  opacity:.5; }
+    .hx-md  { width:10px; height:10px; opacity:.8; }
+    .hx-lg  { width:13px; height:13px; }
+
+    /* ─── FOOTER ─── */
+    footer { background:var(--charcoal); border-top:1px solid rgba(201,168,76,.12); padding:4rem 5rem 3rem; text-align:center; }
+    .f-logo { font-family:var(--ff-sc); font-size:1.6rem; font-weight:400; letter-spacing:.35em; color:var(--white); margin-bottom:.5rem; }
+    .f-sub  { font-size:.65rem; letter-spacing:.35em; text-transform:uppercase; color:var(--muted); margin-bottom:2rem; }
+    .f-copy { font-size:.6rem; letter-spacing:.1em; color:rgba(255,255,255,.2); margin-top:1.5rem; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+      .about-photo-wrap { display: none; }
+      .gallery-strip { height: 260px; }
+    }
+    @media (max-width: 1024px) {
+      .s-wrap { padding: 0 3rem; }
+    }
+    @media (max-width: 768px) {
+      #navbar { padding: 1.2rem 2rem; }
+      #navbar.scrolled { padding: .8rem 2rem; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; top: 1.2rem; right: 1.8rem; }
+      .s-wrap { padding: 0 1.8rem; }
+      #about, #services, #reviews, #contact { padding: 6rem 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-photo-wrap { display: none; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 4rem; }
+      .about-stats { gap: 2rem; }
+      .tabs { flex-direction: column; border-bottom: none; }
+      .tab { border-bottom: 1px solid var(--border); text-align: center; }
+      .gallery-strip { grid-template-columns: repeat(3,1fr); height: 220px; }
+      .gallery-item:nth-child(4), .gallery-item:nth-child(5) { display: none; }
+      footer { padding: 3rem 2rem 2.5rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-name { font-size: 3.8rem; }
+      .hero-actions { flex-direction: column; gap: 1.2rem; }
+      .gallery-strip { grid-template-columns: repeat(2,1fr); height: 200px; }
+      .gallery-item:nth-child(3), .gallery-item:nth-child(4), .gallery-item:nth-child(5) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">ANDRÈ <em>SALON</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">Despre</a></li>
+    <li><a href="#services">Servicii</a></li>
+    <li><a href="#reviews">Recenzii</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://mero.ro/p/andre-salon" target="_blank" rel="noopener" class="nav-cta">Programează</a>
+</nav>
+
+<div class="hamburger" id="burger" aria-label="Menu" role="button" tabindex="0">
+  <span></span><span></span><span></span>
+</div>
+
+<div class="mobile-overlay" id="mobileOverlay">
+  <a href="#about"    class="mob-link">Despre</a>
+  <a href="#services" class="mob-link">Servicii</a>
+  <a href="#reviews"  class="mob-link">Recenzii</a>
+  <a href="#contact"  class="mob-link">Contact</a>
+  <a href="https://mero.ro/p/andre-salon" target="_blank" rel="noopener" class="m-book">Programează Acum</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div id="hero-bg"></div>
+  <div id="hero-grain"></div>
+  <canvas id="hex-canvas"></canvas>
+
+  <div class="hero-inner">
+    <p class="hero-sup">Iași, România &nbsp;·&nbsp; Barbershop &amp; Beauty</p>
+    <h1 class="hero-name">
+      <span class="italic">Andrè</span><br>Salon
+    </h1>
+    <div class="hero-divider">
+      <span class="hero-tagline">barbershop &nbsp;•&nbsp; beauty</span>
+    </div>
+    <div class="hero-actions">
+      <a href="https://mero.ro/p/andre-salon" target="_blank" rel="noopener" class="btn-gold">
+        <span>Programează Acum</span>
+      </a>
+      <a href="#services" class="btn-ghost">Descoperă Serviciile</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="s-wrap">
+    <div class="about-grid">
+
+      <!-- col 1: text -->
+      <div class="reveal">
+        <p class="label">Despre Noi</p>
+        <h2 class="h2">Premium<br><em>Craft</em> &amp; Care</h2>
+        <p class="about-intro">
+          Barbershop &amp; beauty salon <em>premium</em> în inima orașului Iași.
+          Îmbinăm arta frizeritului cu un ambient modern și luxos,
+          oferind fiecărui client o experiență cu adevărat memorabilă.
+        </p>
+        <div class="about-stats">
+          <div><div class="stat-num">5.0</div><div class="stat-lbl">Rating</div></div>
+          <div><div class="stat-num">12</div><div class="stat-lbl">Recenzii</div></div>
+          <div><div class="stat-num">2</div><div class="stat-lbl">Specialiști</div></div>
+        </div>
+      </div>
+
+      <!-- col 2: photo (hidden on mobile) -->
+      <div class="about-photo-wrap reveal" style="transition-delay:.1s">
+        <img
+          class="about-photo-img"
+          src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=80"
+          alt="Andrè Salon interior"
+          loading="lazy"
+        >
+        <div class="about-photo-frame"></div>
+        <div class="about-photo-badge">Iași · Est. 2024</div>
+      </div>
+
+      <!-- col 3: team -->
+      <div class="reveal" style="transition-delay:.2s">
+        <p class="team-label">Echipa Noastră</p>
+        <div class="sp-card">
+          <div class="sp-hex">A</div>
+          <div>
+            <div class="sp-name">Andrei Urcaciu</div>
+            <div class="sp-role">Specialist Barbershop</div>
+            <div class="sp-stars">★★★★★ <span>5.0 · 12 recenzii</span></div>
+          </div>
+        </div>
+        <div class="sp-card">
+          <div class="sp-hex">A</div>
+          <div>
+            <div class="sp-name">Andreia Urcaciu</div>
+            <div class="sp-role">Beauty Specialist</div>
+            <div class="sp-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="s-wrap">
+    <div class="services-head reveal">
+      <p class="label">Serviciile Noastre</p>
+      <h2 class="h2">Expert <em>Services</em></h2>
+    </div>
+    <div class="tabs reveal" style="transition-delay:.1s">
+      <button class="tab active" data-tab="barbershop">Barbershop</button>
+      <button class="tab"        data-tab="gene">Extensii Gene</button>
+      <button class="tab"        data-tab="makeup">Make-up</button>
+    </div>
+
+    <div id="panel-barbershop" class="tab-panel active">
+      <div class="svc"><div class="svc-left"><div class="svc-name">Tuns Skin Fade + Barbă <span class="badge">Promo</span></div><div class="svc-dur">45 minute</div></div><div class="svc-price"><span class="svc-orig">100 lei</span>80 lei</div></div>
+      <div class="svc"><div class="svc-left"><div class="svc-name">Tuns Skin Fade <span class="badge">Promo</span></div><div class="svc-dur">45 minute</div></div><div class="svc-price"><span class="svc-orig">90 lei</span>70 lei</div></div>
+      <div class="svc"><div class="svc-left"><div class="svc-name">Tuns Clasic + Tuns Barbă <span class="badge">Promo</span></div><div class="svc-dur">45 minute</div></div><div class="svc-price"><span class="svc-orig">90 lei</span>70 lei</div></div>
+      <div class="svc"><div class="svc-left"><div class="svc-name">Tuns Clasic</div><div class="svc-dur">30 minute</div></div><div class="svc-price">70 lei</div></div>
+      <div class="svc"><div class="svc-left"><div class="svc-name">Skin Fade + Barbă + Spălat <span class="badge">Promo</span></div><div class="svc-dur">1 oră</div></div><div class="svc-price"><span class="svc-orig">110 lei</span>90 lei</div></div>
+      <div class="svc"><div class="svc-left"><div class="svc-name">Spălat Păr + Styling</div><div class="svc-dur">15 minute</div></div><div class="svc-price">40 lei</div></div>
+      <div class="svc"><div class="svc-left"><div class="svc-name">Tuns Barbă</div><div class="svc-dur">15 minute</div></div><div class="svc-price">30 – 50 lei</div></div>
+    </div>
+
+    <div id="panel-gene" class="tab-panel">
+      <div class="svc"><div class="svc-left"><div class="svc-name">Extensii Gene 1D</div><div class="svc-dur">2 ore 30 minute</div></div><div class="svc-price">150 lei</div></div>
+      <div class="svc"><div class="svc-left"><div class="svc-name">Extensii Gene 2D</div><div class="svc-dur">3 ore</div></div><div class="svc-price">180 lei</div></div>
+      <div class="svc"><div class="svc-left"><div class="svc-name">Extensii Gene 3D</div><div class="svc-dur">3 ore 30 minute</div></div><div class="svc-price">200 lei</div></div>
+      <div class="svc"><div class="svc-left"><div class="svc-name">Extensii Gene 4D</div><div class="svc-dur">3 ore 30 minute</div></div><div class="svc-price">220 lei</div></div>
+    </div>
+
+    <div id="panel-makeup" class="tab-panel">
+      <div class="svc"><div class="svc-left"><div class="svc-name">Make-up de Zi <span class="badge">Promo</span></div><div class="svc-dur">2 ore</div></div><div class="svc-price"><span class="svc-orig">250 lei</span>170 lei</div></div>
+      <div class="svc"><div class="svc-left"><div class="svc-name">Make-up de Seară <span class="badge">Promo</span></div><div class="svc-dur">3 ore</div></div><div class="svc-price"><span class="svc-orig">250 lei</span>200 lei</div></div>
+      <div class="svc"><div class="svc-left"><div class="svc-name">Make-up Mireasă</div><div class="svc-dur">3 ore</div></div><div class="svc-price">250 – 350 lei</div></div>
+    </div>
+
+    <div class="services-foot reveal" style="transition-delay:.2s">
+      <a href="https://mero.ro/p/andre-salon" target="_blank" rel="noopener" class="btn-gold">
+        <span>Rezervă un Loc</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY STRIP -->
+<section id="gallery">
+  <div class="gallery-strip">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80" alt="Barbershop interior" loading="lazy">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80" alt="Barber at work" loading="lazy">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80" alt="Barber styling" loading="lazy">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80" alt="Barbershop scissors" loading="lazy">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=600&q=80" alt="Barbershop chairs" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="s-wrap">
+    <div class="reviews-head reveal">
+      <p class="label">Ce Spun Clienții</p>
+      <h2 class="h2">Recenzii <em>Reale</em></h2>
+      <div class="hex-strip" style="margin-top:2rem">
+        <div class="hx hx-sm"></div><div class="hx hx-md"></div>
+        <div class="hx hx-lg"></div>
+        <div class="hx hx-md"></div><div class="hx hx-sm"></div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="rev-card reveal" style="transition-delay:.05s">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Foarte igienic, curat și profesionist! Merită."</p>
+        <div class="rev-author">Stefan H.</div>
+      </div>
+      <div class="rev-card reveal" style="transition-delay:.15s">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Serviciul top într-o locație modernă, recomand."</p>
+        <div class="rev-author">Țibuleac I.</div>
+      </div>
+      <div class="rev-card reveal" style="transition-delay:.25s">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Servicii premium, ambient plăcut, locație ultracentrală. Dl Andrei — un adevărat profesionist în bransa de barbershop din Iași!"</p>
+        <div class="rev-author">Ciprian Bogdan L.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="s-wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="label">Program</p>
+        <h2 class="h2">Ore de<br><em>Funcționare</em></h2>
+        <div class="hours-table">
+          <div class="h-row"><span class="h-day">Luni</span><span class="h-time">09:00 – 20:00</span></div>
+          <div class="h-row"><span class="h-day">Marți</span><span class="h-time">09:00 – 20:00</span></div>
+          <div class="h-row"><span class="h-day">Miercuri</span><span class="h-time">09:00 – 20:00</span></div>
+          <div class="h-row"><span class="h-day">Joi</span><span class="h-time">09:00 – 20:00</span></div>
+          <div class="h-row"><span class="h-day">Vineri</span><span class="h-time">09:00 – 20:00</span></div>
+          <div class="h-row"><span class="h-day">Sâmbătă</span><span class="h-time">09:00 – 16:00</span></div>
+          <div class="h-row"><span class="h-day today">Duminică</span><span class="h-time h-closed">Închis</span></div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:.15s">
+        <p class="label">Contact</p>
+        <h2 class="h2">Găsește-ne<br><em>Aici</em></h2>
+        <div class="c-info">
+          <div class="c-row">
+            <div class="c-icon">📍</div>
+            <div><div class="c-lbl">Adresă</div><div class="c-val">Profesor Anton Șesan nr. 1<br>Iași, România</div></div>
+          </div>
+          <div class="c-row">
+            <div class="c-icon">⭐</div>
+            <div><div class="c-lbl">Rating Google</div><div class="c-val">5.0 / 5 &nbsp;·&nbsp; 12 recenzii</div></div>
+          </div>
+        </div>
+        <div class="c-actions">
+          <a href="https://mero.ro/p/andre-salon" target="_blank" rel="noopener" class="btn-gold"><span>Programează Online</span></a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=47.15743028567517,27.59309481829405" target="_blank" rel="noopener" class="btn-ghost">Deschide în Google Maps →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">ANDRÈ SALON</div>
+  <div class="f-sub">barbershop &nbsp;•&nbsp; beauty &nbsp;•&nbsp; Iași, România</div>
+  <div class="hex-strip">
+    <div class="hx hx-sm"></div><div class="hx hx-md"></div>
+    <div class="hx hx-lg"></div>
+    <div class="hx hx-md"></div><div class="hx hx-sm"></div>
+  </div>
+  <div class="f-copy">© 2025 Andrè Salon. Toate drepturile rezervate.</div>
+</footer>
+
+<script>
+(function () {
+  /* ── Navbar ── */
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── Hamburger ── */
+  const burger  = document.getElementById('burger');
+  const overlay = document.getElementById('mobileOverlay');
+  const mobLinks = overlay.querySelectorAll('.mob-link, .m-book');
+  function toggleMenu(force) {
+    const open = force !== undefined ? force : !overlay.classList.contains('open');
+    burger.classList.toggle('open', open);
+    overlay.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  burger.addEventListener('click', () => toggleMenu());
+  burger.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') toggleMenu(); });
+  mobLinks.forEach(l => l.addEventListener('click', () => toggleMenu(false)));
+
+  /* ── Services tabs ── */
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* ── Scroll reveal ── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ── Hexagon canvas — much more visible ── */
+  const canvas = document.getElementById('hex-canvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H, animId, t = 0;
+
+  function resize() {
+    W = canvas.width  = canvas.parentElement.offsetWidth;
+    H = canvas.height = canvas.parentElement.offsetHeight;
+  }
+
+  function drawHex(x, y, r, alpha, filled) {
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const ang = Math.PI / 3 * i - Math.PI / 6;
+      const px  = x + r * Math.cos(ang);
+      const py  = y + r * Math.sin(ang);
+      i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    if (filled) {
+      ctx.fillStyle = `rgba(201,168,76,${(alpha * 0.25).toFixed(3)})`;
+      ctx.fill();
+    }
+    ctx.strokeStyle = `rgba(201,168,76,${alpha.toFixed(3)})`;
+    ctx.lineWidth   = 1.2;
+    ctx.shadowColor = `rgba(201,168,76,${(alpha * 0.8).toFixed(3)})`;
+    ctx.shadowBlur  = 6;
+    ctx.stroke();
+    ctx.shadowBlur  = 0;
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const R  = 52;
+    const cw = R * 2 * 0.75;
+    const rh = R * Math.sqrt(3);
+    const cx = W / 2, cy = H / 2;
+
+    for (let col = -1; col < W / cw + 2; col++) {
+      for (let row = -1; row < H / rh + 2; row++) {
+        const x  = col * cw;
+        const y  = row * rh + (col % 2 === 0 ? 0 : rh / 2);
+        const dx = (x - cx) / W;
+        const dy = (y - cy) / H;
+        const dist   = Math.sqrt(dx * dx + dy * dy);
+        /* pulsing ripple from center */
+        const wave   = Math.sin(dist * 6 - t) * 0.10;
+        /* base alpha: strong center, fades outward */
+        const a      = Math.max(0, 0.32 + wave - dist * 0.65);
+        if (a > 0.008) {
+          /* occasional filled hexagons near center for depth */
+          const filled = dist < 0.25 && ((col * 3 + row * 7) % 5 === 0);
+          drawHex(x, y, R - 4, a, filled);
+        }
+      }
+    }
+    t      += 0.022;
+    animId  = requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(animId);
+    else draw();
+  });
+})();
+</script>
+</body>
+</html>
